@@ -21,5 +21,26 @@ static void tim2_init()
     TIM2->EGR = TIM_EGR_UG;
     while ((TIM2->SR & TIM_SR_UIF) == 0) {}
     TIM2->SR = 0;
+    TIM2->DIER |= TIM_DIER_UIE;
+    NVIC_EnableIRQ(TIM2_IRQn);
     TIM2->CR1 |= TIM_CR1_CEN;
+}
+
+void TIM2_IRQHandler(void)
+{
+    static int ticks = 0;
+    TIM2->SR = 0;
+    ticks++;
+    if (ticks == 5)
+    {
+        GPIOC->ODR ^= (0b1 << 13);
+        ticks = 0;
+    }
+}
+
+int main(void)
+{
+    led_init();
+    tim2_init();
+    for(;;) {}
 }
