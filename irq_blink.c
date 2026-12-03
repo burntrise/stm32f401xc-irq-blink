@@ -66,16 +66,15 @@ int main(void)
     button_init();
     tim2_init();
     NVIC_DisableIRQ(TIM2_IRQn);  // Temporarily let main control the LED.
-
+    bool was_pressed = button_is_pressed();
     for (;;)
     {
-        if (button_is_pressed())
+        bool pressed = button_is_pressed();
+        if (!was_pressed && pressed)
         {
-            GPIOC->ODR &= ~(0b1u << 13);
+            GPIOC->ODR ^= (0b1 << 13);
         }
-        else
-        {
-            GPIOC->ODR |= (0b1u << 13);
-        }
+        was_pressed = pressed;
+
     }
 }
