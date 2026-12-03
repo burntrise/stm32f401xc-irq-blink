@@ -1,6 +1,11 @@
 # STM32 TIM2 interrupt blink
 
-Learning project for the STM32F401CC Black Pill. TIM2 raises an interrupt every 100 ms. Its handler counts the ticks and toggles the onboard active-low LED on PC13.
+Learning project for the STM32F401CC Black Pill.
+
+The current firmware tests a momentary button connected between PB0 and GND.
+PB0 uses the internal pull-up. A transition from released to pressed toggles
+the onboard active-low LED on PC13. The TIM2 interrupt is disabled during
+this test. Mechanical bounce can cause extra toggles.
 
 ## First milestone
 
@@ -36,5 +41,6 @@ With the Black Pill in USB DFU mode, write the generated binary to internal flas
 sudo dfu-util -d 0483:df11 -a 0 -s 0x08000000 -D build/irq_blink.bin
 ```
 
-Release BOOT0 and reset the board. The expected behavior is 500 ms on and
-500 ms off. The build is verified. Board verification is tracked in issue #3.
+Release BOOT0 and reset the board. Press the PB0 button to toggle the LED,
+then release it before pressing again. The build is verified. Board testing
+and the remaining debounce and speed-control work are tracked in issue #3.
